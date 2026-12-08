@@ -148,7 +148,7 @@ public abstract class RaidTickMixin
 					
 					this.raidCooldownTicks--;
 					this.raidEvent.setProgress(
-						Mth.clamp((PRE_RAID_TICKS - this.raidCooldownTicks) / 300.0F, 0.0F, 1.0F));
+						Math.clamp((PRE_RAID_TICKS - this.raidCooldownTicks) / 300.0F, 0.0F, 1.0F));
 				}
 			}
 			// endregion

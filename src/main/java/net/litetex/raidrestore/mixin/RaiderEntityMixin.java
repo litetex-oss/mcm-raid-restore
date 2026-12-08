@@ -11,7 +11,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import net.litetex.raidrestore.RaidRestoreGameRules;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -76,7 +75,7 @@ public abstract class RaiderEntityMixin
 						attackingPlayer.addEffect(new MobEffectInstance(
 							MobEffects.BAD_OMEN,
 							serverWorld.getGameRules().get(RaidRestoreGameRules.RAIDER_BAD_OMEN_EFFECT_SEC) * 20,
-							Mth.clamp(amplifier, 0, 4),
+							Math.clamp(amplifier, 0, 4),
 							false,
 							false,
 							true));
