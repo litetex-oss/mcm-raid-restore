@@ -1,16 +1,16 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.17.21'
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
     id 'maven-publish'
     id 'signing'
     id 'checkstyle'
     id 'pmd'
-    id 'com.modrinth.minotaur' version '2.9.0'
+    id 'com.modrinth.minotaur' version '2.10.0'
 }
 
 ext {
-    checkstyleVersion = '14.1.0'
+    checkstyleVersion = '14.5.0'
 
-    pmdVersion = '7.27.0'
+    pmdVersion = '7.30.0'
 }
 
 version = project.mod_version
@@ -23,6 +23,9 @@ base {
 loom {
     accessWidenerPath = file("src/main/resources/raid-restore.classtweaker")
     log4jConfigs.from(file("src/dev/log4j2.xml"))
+    runs.configureEach {
+        preferGradleTask = false
+    }
 }
 
 // https://github.com/gradle/gradle/issues/27035
@@ -45,7 +48,7 @@ dependencies {
 
     // Only needed during development
     localRuntime "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-    localRuntime "net.litetex.mcm:dev-auth-neo:1.2.0"
+    localRuntime "net.litetex.mcm:dev-auth-neo:1.2.1"
 }
 
 processResources {
