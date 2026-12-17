@@ -286,7 +286,7 @@ public abstract class RaidTickMixin
 	private int proximityFromRaidCooldownTicks()
 	{
 		// NOTE: The original code has a bug where both conditions are flipped,
-		// therefore never searching for proximit 2.
+		// therefore never searching for proximity 2.
 		//
 		// This is fixed here to require less block checks (see getBlockPosForGroupSpawn)
 		// It also increases the chance of spawns in the innermost ring
